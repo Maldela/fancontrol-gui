@@ -1,0 +1,522 @@
+# Georgian translation for kcm_fancontrol.
+# Copyright (C) 2026 blackbox's kcm_fancontrol.
+# This file is distributed under the same license as the kcm_fancontrol package.
+# Ekaterine Papava <papava.e@gtu.ge>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_fancontrol\n"
+"Report-Msgid-Bugs-To: http://github.com/maldela/fancontrol-gui\n"
+"POT-Creation-Date: 2019-02-21 17:53+0100\n"
+"PO-Revision-Date: 2026-02-21 22:59+0100\n"
+"Last-Translator: Ekaterine Papava <papava.e@gtu.ge>\n"
+"Language-Team: Georgian <(nothing)>\n"
+"Language: ka\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 3.8\n"
+
+#: fancontrol-gui/package/contents/ui/Application.qml:41
+#: fancontrol-gui/src/main.cpp:72
+msgid "Fancontrol-GUI"
+msgstr "Fancontrol-GUI"
+
+#: fancontrol-gui/package/contents/ui/Application.qml:111
+msgid "Sensors"
+msgstr "სენსორები"
+
+#: fancontrol-gui/package/contents/ui/Application.qml:119
+#: kcm/package/contents/ui/KCM.qml:168
+msgid "Fans"
+msgstr "ვენტილატორები"
+
+#: fancontrol-gui/package/contents/ui/Application.qml:125
+msgid "Configfile"
+msgstr "კონფიგურაციის ფაილი"
+
+#: fancontrol-gui/package/contents/ui/Application.qml:131
+msgid "Settings"
+msgstr "მორგება"
+
+#: fancontrol-gui/package/contents/ui/Application.qml:175
+msgid "Unsaved changes"
+msgstr "შეუნახავი ცვლილებები"
+
+#: fancontrol-gui/package/contents/ui/Application.qml:195
+msgid ""
+"There are unsaved changes.\n"
+"Do you want to apply these changes?"
+msgstr ""
+"გაქვთ შეუნახავი ცვლილებები.\n"
+"გნებავთ ამ ცვლილებების გადატარება?"
+
+#: fancontrol-gui/package/contents/ui/ConfigfileTab.qml:34
+msgid "New config"
+msgstr "ახალი კონფიგურაცია"
+
+#: fancontrol-gui/package/contents/ui/PwmFansTab.qml:45
+#: import/qml/ProfilesDialog.qml:29
+msgid "Manage profiles"
+msgstr "პროფილების მართვა"
+
+#: fancontrol-gui/package/contents/ui/PwmFansTab.qml:49
+msgid "Service"
+msgstr "სერვისი"
+
+#: fancontrol-gui/package/contents/ui/PwmFansTab.qml:51
+msgid "Control the systemd service"
+msgstr "Systemd-ის სერვისის მართვა"
+
+#: fancontrol-gui/package/contents/ui/PwmFansTab.qml:54
+msgid "Stop service"
+msgstr "სერვისის გაჩერება"
+
+#: fancontrol-gui/package/contents/ui/PwmFansTab.qml:54
+msgid "Start service"
+msgstr "სერვისის გაშვება"
+
+#: fancontrol-gui/package/contents/ui/PwmFansTab.qml:60
+msgid "Disable service"
+msgstr "სერვისის გათიშვა"
+
+#: fancontrol-gui/package/contents/ui/PwmFansTab.qml:60
+msgid "Enable service"
+msgstr "სერვისის ჩართვა"
+
+#: fancontrol-gui/package/contents/ui/PwmFansTab.qml:61
+msgid "Disable service autostart at boot"
+msgstr "სერვისის სისტემის ჩატვირთვისას ავტოგაშვების გამორთვა"
+
+#: fancontrol-gui/package/contents/ui/PwmFansTab.qml:61
+msgid "Enable service autostart at boot"
+msgstr "სერვისის სისტემის ჩატვირთვისას ავტოგაშვების ჩართვა"
+
+#: fancontrol-gui/package/contents/ui/PwmFansTab.qml:67
+#: kcm/package/contents/ui/KCM.qml:120
+msgid "Detect fans again"
+msgstr "ვენტილატორების თავიდან აღმოჩენა"
+
+#: fancontrol-gui/package/contents/ui/PwmFansTab.qml:67
+#: kcm/package/contents/ui/KCM.qml:120
+msgid "Detect fans"
+msgstr "ვენტილატორების აღმოჩენა"
+
+#: fancontrol-gui/package/contents/ui/PwmFansTab.qml:73
+msgid "Abort test"
+msgstr "შემოწმების შეწყვეტა"
+
+#: fancontrol-gui/package/contents/ui/PwmFansTab.qml:73
+msgid "Test start and stop values"
+msgstr "საწყისი და საბოლოო მნიშვნელობეის შემოწმება"
+
+#: fancontrol-gui/package/contents/ui/PwmFansTab.qml:86
+msgid "Apply"
+msgstr "გადატარება"
+
+#: fancontrol-gui/package/contents/ui/PwmFansTab.qml:89
+msgid "Apply changes"
+msgstr "ცვლილებების გადატარება"
+
+#: fancontrol-gui/package/contents/ui/PwmFansTab.qml:95
+msgid "Reset"
+msgstr "ჩამოყრა"
+
+#: fancontrol-gui/package/contents/ui/PwmFansTab.qml:98
+msgid "Revert changes"
+msgstr "ცვლილებების დაბრუნება"
+
+#: fancontrol-gui/package/contents/ui/PwmFansTab.qml:122
+#: kcm/package/contents/ui/KCM.qml:113
+msgid "There are no pwm capable fans in your system."
+msgstr "თქვენს სისტემას pwm-ის ფუნქციით ვენტილატორები არ აქვს."
+
+#: fancontrol-gui/package/contents/ui/SensorsTab.qml:84
+#: import/qml/StatusPoint.qml:107
+msgid "rpm"
+msgstr "ბრ/წთ"
+
+#: fancontrol-gui/src/main.cpp:74
+msgid "Graphical user interface for fancontrol"
+msgstr "გრაფიკული ინტერფეისი fancontrol-ისთვის"
+
+#: fancontrol-gui/src/main.cpp:80 kcm/src/fancontrolkcm.cpp:44
+msgid "Malte Veerman"
+msgstr "Malte Veerman"
+
+#: fancontrol-gui/src/main.cpp:80 kcm/src/fancontrolkcm.cpp:44
+msgid "Main Developer"
+msgstr "მთავარი დეველოპერი"
+
+#: fancontrol-gui/src/systemtrayicon.cpp:31 import/qml/ProfilesDialog.qml:83
+msgid "Apply profile"
+msgstr "პროფილის გადატარება"
+
+#: helper/src/helper.cpp:163
+msgid "Could not create dbus interface"
+msgstr "dbus-ის ინტერფეისი არ შეიქმნება"
+
+#: helper/src/helper.cpp:228
+msgid "This action does not exist!"
+msgstr "ეს ქმედება არ არსებობს!"
+
+#: import/qml/ErrorDialog.qml:30
+msgid "Error"
+msgstr "შეცდომა"
+
+#: import/qml/FanItem.qml:316
+msgid "Controlled by:"
+msgstr "აკონტროლებს:"
+
+#: import/qml/FanItem.qml:364
+msgid "Turn Fan off if temp < MINTEMP"
+msgstr "ვენტილატორის გათიშვა, თუ ტემპერატურა < MINTEMP"
+
+#: import/qml/FanItem.qml:388
+msgid "Pwm value for fan to start:"
+msgstr "PWM-ის მნიშვნელობები ვენტილატორის ჩასართავად:"
+
+#: import/qml/ProfilesDialog.qml:56
+msgid "Profiles"
+msgstr "პროფილები"
+
+#: import/qml/ProfilesDialog.qml:65
+msgid "(current profile)"
+msgstr "(მიმდინარე პროფილი)"
+
+#: import/qml/ProfilesDialog.qml:88
+msgid "Create new profile"
+msgstr "ახალი პროფილის შექმნა"
+
+#: import/qml/ProfilesDialog.qml:93
+msgid "Save to profile"
+msgstr "შენახვა პროფილში"
+
+#: import/qml/ProfilesDialog.qml:98
+msgid "Delete profile"
+msgstr "პროფილის წაშლა"
+
+#: import/qml/ProfilesDialog.qml:111
+msgid "New profile's name"
+msgstr "ახალი პროფილის სახელი"
+
+#: import/qml/SettingsForm.qml:39
+msgid "Interval:"
+msgstr "ინტერვალი:"
+
+#: import/qml/SettingsForm.qml:44
+msgid "second"
+msgid_plural "seconds"
+msgstr[0] "წამი"
+msgstr[1] "წამი"
+
+#: import/qml/SettingsForm.qml:55
+msgid "Minimum temperature for fan graphs:"
+msgstr "მინიმალური ტემპერატურა ვენტილატორის გრაფიკებისთვის:"
+
+#: import/qml/SettingsForm.qml:79
+msgid "Maximum temperature for fan graphs:"
+msgstr "მაქსიმალური ტემპერატურა ვენტილატორის გრაფიკებისთვის:"
+
+#: import/qml/SettingsForm.qml:101
+msgid "Path to the fancontrol config file:"
+msgstr "ბილიკი fancontrol-ის კონფიგურაციის ფაილამდე:"
+
+#: import/qml/SettingsForm.qml:126
+msgid "Name of the fancontrol systemd service:"
+msgstr "fancontrol-ის systemd-ის სერვისის სახელი:"
+
+#: import/qml/SettingsForm.qml:140
+msgid "Show tray icon:"
+msgstr "ხატულას ჩვენება სისტემურ სათთან:"
+
+#: import/qml/SettingsForm.qml:153
+msgid "Start minimized:"
+msgstr "ჩაკეცილად გაშვება:"
+
+#: import/qml/SettingsForm.qml:166
+msgid "Please choose a configuration file"
+msgstr "აირჩიეთ კონფიგურაციის ფაილი"
+
+#: import/src/fan.cpp:55 import/src/fan.cpp:112
+msgid "Can't open rpm file: '%1'"
+msgstr "გახსნის შეცდომა ბწ/წთ-ის ფაილისთვის: '%1'"
+
+#: import/src/guibase.cpp:234
+msgid "Applying changes"
+msgstr "ცვლილებების გადატარება"
+
+#: import/src/guibase.cpp:247
+msgid "Resetting changes"
+msgstr "ცვლილებების ჩამოყრა"
+
+#: import/src/guibase.cpp:290
+msgid "Unable to apply unknown profile: %1"
+msgstr "უცნობი პროფილის გადატარება შეუძლებელია: %1"
+
+#: import/src/guibase.cpp:310
+msgid "Unable to read data for profile: %1"
+msgstr "მონაცემების წაკითხვის შეცდომა პროფილისთვის: %1"
+
+#: import/src/guibase.cpp:382
+msgid "No profile"
+msgstr "პროფილის გარეშე"
+
+#: import/src/hwmon.cpp:52
+msgid "%1 is not readable!"
+msgstr "%1 წაკითხვადი არაა!"
+
+#: import/src/hwmon.cpp:61
+msgid "%1 is invalid!"
+msgstr "%1 არასწორია!"
+
+#: import/src/hwmon.cpp:94
+msgid "Not a valid sensor: '%1'"
+msgstr "არასწორი სენსორი: '%1'"
+
+#: import/src/loader.cpp:77
+msgid "File is not readable: '%1'"
+msgstr "ფაილი წაკითხვადი არაა: '%1'"
+
+#: import/src/loader.cpp:82 import/src/loader.cpp:469
+msgid "File does not exist: '%1'"
+msgstr "ფაილი არ არსებობს: '%1'"
+
+#: import/src/loader.cpp:168 import/src/loader.cpp:176
+#: import/src/loader.cpp:181 import/src/loader.cpp:194
+#: import/src/loader.cpp:200 import/src/loader.cpp:287
+msgid "Invalid entry: '%1'"
+msgstr "არასწორი ჩანაწერი: '%1'"
+
+#: import/src/loader.cpp:252
+msgid "Unable to parse interval line: '%1'"
+msgstr "ინტერვალის ხაზის დამუშავება შეუძლებელია: '%1'"
+
+#: import/src/loader.cpp:280 import/src/loader.cpp:398
+msgid "Invalid fan entry: '%1'"
+msgstr "არასწორი ვენტილატორის ჩანაწერი: '%1'"
+
+#: import/src/loader.cpp:283
+msgid "Invalid temp entry: '%1'"
+msgstr "არასწორი ტემპერატურის ჩანაწერი: '%1'"
+
+#: import/src/loader.cpp:309 import/src/loader.cpp:325
+msgid "Invalid DEVNAME: '%1'!"
+msgstr "არასწორი DEVNAME: '%1'!"
+
+#: import/src/loader.cpp:315
+msgid "Invalid DEVNAME: '%1'! No hwmon with index %2"
+msgstr "არასწორი DEVNAME: '%1'! hwmon ინდექსით %2 არ არსებობს"
+
+#: import/src/loader.cpp:320
+msgid "Wrong name for hwmon %1! Should be \"%2\""
+msgstr "არასწორი სახელი hwmon-ისთვის %1! უნდა ყოფილიყო \"%2\""
+
+#: import/src/loader.cpp:361
+msgid "Unrecognized line in config: '%1'"
+msgstr "უცნობი ხაზი კონფიგურაციაში: '%1'"
+
+#: import/src/loader.cpp:401
+msgid "%1 is not an integer!"
+msgstr "%1 მთელი რიცხვი არაა!"
+
+#: import/src/loader.cpp:404
+msgid "Invalid entry to parse: '%1'"
+msgstr "არასწორი ჩანაწერი დასამუშავებლად: '%1'"
+
+#: import/src/loader.cpp:420 import/src/loader.cpp:519
+msgid "'%1' is not a local file!"
+msgstr "'%1' ლოკალური ფაილი არაა!"
+
+#: import/src/loader.cpp:426
+msgid "'%1' is not a valid url!"
+msgstr "'%1' სწორი ბმული არაა!"
+
+#: import/src/loader.cpp:429
+msgid "Loading config file: '%1'"
+msgstr "იტვირთება კონფიგურაციის ფაილი: '%1'"
+
+#: import/src/loader.cpp:454
+msgid "Loading of file aborted by user"
+msgstr "ფაილის ჩატვირთვა შეწყდა მომხმარებლის მიერ"
+
+#: import/src/loader.cpp:465 import/src/loader.cpp:572
+#: import/src/loader.cpp:797 import/src/pwmfan.cpp:261
+#: import/src/pwmfan.cpp:307 import/src/pwmfan.cpp:365
+msgid "Action not supported! Try running the application as root."
+msgstr "ქმედება მხარდაჭერილი არაა! სცადეთ, აპლიკაცია root მომხმარებლით გაუშვათ."
+
+#: import/src/loader.cpp:492
+msgid "Cannot load empty config."
+msgstr "ცარიელი კონფიგურაციის ჩატვირთვა შეუძლებელია."
+
+#: import/src/loader.cpp:531
+msgid "No changes made to config"
+msgstr "კონფიგურაციაში ცვლილებები შეტანილი არაა"
+
+#: import/src/loader.cpp:538
+msgid "Saving config to '%1'"
+msgstr "კონფიგურაცია ინახება ფაილში '%1'"
+
+#: import/src/loader.cpp:562
+msgid "Saving of file aborted by user"
+msgstr "ფაილის შეწყდა შეწყდა მომხმარებლის მიერ"
+
+#: import/src/loader.cpp:566
+msgid "Error executing action. Code %1; %2; %3"
+msgstr "ქმედების შესრულების შეცდომა. კოდი %1; %2; %3"
+
+#: import/src/loader.cpp:735
+msgid "Interval must be greater or equal to one!"
+msgstr "ინტერვალი ერთზე მეტი ან ტოლი უნდა იყოს!"
+
+#: import/src/loader.cpp:763
+msgid "Start detecting Sensors"
+msgstr "სენსორების აღმოჩენის დაწყება"
+
+#: import/src/loader.cpp:813 import/src/loader.cpp:839
+msgid "Finished detecting Sensors"
+msgstr "სენსორების აღმოჩენის დასრულდა"
+
+#: import/src/pwmfan.cpp:90 import/src/pwmfan.cpp:182
+msgid "Can't open pwm file: '%1'"
+msgstr "ვერ გავხსენი pwm ფაილი: '%1'"
+
+#: import/src/pwmfan.cpp:108 import/src/pwmfan.cpp:204
+msgid "Can't open pwm_enable file: '%1'"
+msgstr "ვერ გავხსენი pwm_enable ფაილი: '%1'"
+
+#: import/src/pwmfan.cpp:219
+msgid "Pwm cannot exceed 0-255!"
+msgstr "Pwm არ შეიძლება, გასცდეს შუალედს 0-255!"
+
+#: import/src/pwmfan.cpp:256
+msgid "Could not set pwm: %1"
+msgstr "pwm-ის დაყენების შეცდომა: %1"
+
+#: import/src/pwmfan.cpp:302
+msgid "Could not set pwm enable: %1"
+msgstr "pwm-ის ჩართვის დაყენების შეცდომა: %1"
+
+#: import/src/pwmfan.cpp:318
+msgid "MinPwm cannot exceed 0-255!"
+msgstr "MinPwm ვერ გასცდება შუალედს 0-255!"
+
+#: import/src/pwmfan.cpp:333
+msgid "MaxPwm cannot exceed 0-255!"
+msgstr "MaxPwm ვერ გასცდება შუალედს 0-255!"
+
+#: import/src/pwmfan.cpp:357
+msgid "Authorization error: %1"
+msgstr "ავტორიზაციის შეცდომა: %1"
+
+#: import/src/pwmfan.cpp:417
+msgid "Fan never stops."
+msgstr "ვენტილატორი არასდროს გაჩერდება."
+
+#: import/src/systemdcommunicator.cpp:78
+msgid "Unable to init systemd dbus manager interface!"
+msgstr "systemd-ის dbus-ის მართვის ინტერფეისის ინიციალიზაცია შეუძლებელია!"
+
+#: import/src/systemdcommunicator.cpp:113
+msgid "New service name: '%1'"
+msgstr "ახალი სერვისის სახელი: '%1'"
+
+#: import/src/systemdcommunicator.cpp:134
+msgid "Unable to init systemd dbus service interface: %1"
+msgstr "systemd-ის dbus-ით სერვისის ინტერფეისის ინიციალიზაცია შეუძლებელია: %1"
+
+#: import/src/systemdcommunicator.cpp:144
+msgid "Dbus reply message is not of type 'QDBusMessage::ReplyMessage'"
+msgstr "Dbus-ის პასუხი შეტყობინების ტიპი არაა 'QDBusMessage::ReplyMessage'"
+
+#: import/src/systemdcommunicator.cpp:164
+msgid "Systemd dbus manager interface not initialized!"
+msgstr "Systemd-ის dbus-ის მმართველის ინტერფეისი ინიციალიზებული არაა!"
+
+#: import/src/systemdcommunicator.cpp:175
+msgid "Dbus returned invalid answer"
+msgstr "Dbus-მა არასწორი პასუხი დააბრუნა"
+
+#: import/src/systemdcommunicator.cpp:180
+msgid "Dbus returned answer with wrong signature: '%1'"
+msgstr "Dbus-ის დაბრუნებული პასუხის ხელმოწერა არასწორია: '%1'"
+
+#: import/src/systemdcommunicator.cpp:191
+msgid "Service does not exist: '%1'"
+msgstr "სერვისი არ არსებობს: '%1'"
+
+#: import/src/systemdcommunicator.cpp:242
+msgid "Restarting service: '%1'"
+msgstr "სერვისის გადატვირთვა: '%1'"
+
+#: import/src/systemdcommunicator.cpp:260
+msgid "Invalid manager interface!"
+msgstr "არასწორი მმართველის ინტერფეისი!"
+
+#: import/src/systemdcommunicator.cpp:288
+msgid "Dbus error: %1"
+msgstr "Dbus-ის შეცდომა: %1"
+
+#: import/src/systemdcommunicator.cpp:302
+msgid "Enabling service autostart at boot:'%1'"
+msgstr "სერვისის სისტემის ჩატვირთვისას ავტოგაშვების ჩართვა: '%1'"
+
+#: import/src/systemdcommunicator.cpp:307
+msgid "Disabling service autostart at boot: '%1'"
+msgstr "სერვისის სისტემის ჩატვირთვისას ავტოგაშვების გამორთვა: '%1'"
+
+#: import/src/systemdcommunicator.cpp:324
+msgid "Starting service: '%1'"
+msgstr "სერვისის გაშვება: '%1'"
+
+#: import/src/systemdcommunicator.cpp:329
+msgid "Stopping service: '%1'"
+msgstr "სერვისის გაჩერება: '%1'"
+
+#: import/src/temp.cpp:60 import/src/temp.cpp:132
+msgid "Can't open value file: '%1'"
+msgstr "გახსნის შეცდომა მნიშვნელობების ფაილისთვის: '%1'"
+
+#: import/src/temp.cpp:68
+msgid "Can't open label file: '%1'"
+msgstr "გახსნის შეცდომა ჭდეების ფაილისთვის: '%1'"
+
+#: import/src/temp.cpp:71
+msgid "Temp has no label: '%1'"
+msgstr "ტემპერატურას ჭდე არ აქვს: '%1'"
+
+#: import/src/temp.cpp:145
+msgid "Can't update value of temp: '%1'"
+msgstr "მნიშვნელობის განახლების შეცდომა ტემპერატურისთვის: '%1'"
+
+#: kcm/package/contents/ui/KCM.qml:45
+msgid "This module lets you configure your PWM fans."
+msgstr "ეს მოდული თქვენი PWM ვენტილატორების მორგების საშუალებას გაძლევთ."
+
+#: kcm/package/contents/ui/KCM.qml:129
+msgid "Control fans manually"
+msgstr "ვენტილატორების ხელით მართვა"
+
+#: kcm/package/contents/ui/KCM.qml:248
+msgid "Advanced settings"
+msgstr "დამატებითი პარამეტრები"
+
+#: kcm/src/fancontrolkcm.cpp:36
+msgid "Fancontrol-KCM"
+msgstr "Fancontrol-KCM"
+
+#: kcm/src/fancontrolkcm.cpp:38
+msgid "KDE Fancontrol Module"
+msgstr "KDE-ის მოდული Fancontrol-ისთვის"
+
+#: po/rc.cpp:1 rc.cpp:1
+msgctxt "NAME OF TRANSLATORS"
+msgid "Your names"
+msgstr "Ekaterine Papava"
+
+#: po/rc.cpp:2 rc.cpp:2
+msgctxt "EMAIL OF TRANSLATORS"
+msgid "Your emails"
+msgstr "papava.e@gtu.ge"
