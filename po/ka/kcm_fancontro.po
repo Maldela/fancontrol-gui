@@ -1,5 +1,5 @@
 # Georgian translation for kcm_fancontrol.
-# Copyright (C) 2026 blackbox's kcm_fancontrol.
+# Copyright (C) 2026 kcm_fancontrol's authors.
 # This file is distributed under the same license as the kcm_fancontrol package.
 # Ekaterine Papava <papava.e@gtu.ge>, 2026.
 #
