@@ -19,18 +19,20 @@
 
 #include "helper.h"
 
-#include <QtCore/QFile>
-#include <QtCore/QTextStream>
-#include <QtCore/QFileInfo>
+#include <QFile>
+#include <QTextStream>
+#include <QFileInfo>
+#include <QRegularExpression>
+#include <QLatin1Char>
 
-#include <KAuth/KAuthHelperSupport>
-#include <KI18n/KLocalizedString>
+#include <KAuth/HelperSupport>
+#include <KLocalizedString>
 
 #ifndef NO_SYSTEMD
-#include <QtDBus/QDBusInterface>
-#include <QtDBus/QDBusMetaType>
-#include <QtDBus/QDBusReply>
-#include <QtDBus/QDBusVariant>
+#include <QDBusInterface>
+#include <QDBusMetaType>
+#include <QDBusReply>
+#include <QDBusVariant>
 
 
 #ifndef STANDARD_HELPER_ID
@@ -70,12 +72,27 @@ const QDBusArgument &operator>>(const QDBusArgument &argument, StringStruct &str
 #endif
 
 
+bool Helper::isWritablePath(const QString &filename)
+{
+    if (filename.startsWith(QLatin1String("/etc")))
+        return true;
+
+    // Fans are controlled through sysfs PWM files, which are normally owned
+    // by root. Allow the helper to write only those hwmon entries (pwmN and
+    // pwmN_enable), never arbitrary sysfs files. The app dereferences the
+    // /sys/class/hwmon symlinks, so the actual path points into
+    // /sys/devices/.../hwmon/hwmonN/. Accept any path ending in a hwmonN/pwmN
+    // (or pwmN_enable) component.
+    static const QRegularExpression sysfsPwm(QStringLiteral("^/sys/.*/hwmon[0-9]+/pwm[0-9]+(_enable)?$"));
+    return sysfsPwm.match(filename).hasMatch();
+}
+
 ActionReply Helper::action(const QVariantMap &arguments)
 {
     ActionReply reply;
 
 #ifndef NO_SYSTEMD
-    if (arguments[QStringLiteral("action")] == "dbusaction")
+    if (arguments[QStringLiteral("action")].toString() == QLatin1String("dbusaction"))
     {
         qDBusRegisterMetaType<StringStruct>();
         qDBusRegisterMetaType<StringStructArray>();
@@ -170,7 +187,7 @@ ActionReply Helper::action(const QVariantMap &arguments)
     }
     else
 #endif
-    if (arguments[QStringLiteral("action")] == "read")
+    if (arguments[QStringLiteral("action")].toString() == QLatin1String("read"))
     {
         const auto filename = arguments[QStringLiteral("filename")].toString();
 
@@ -196,14 +213,14 @@ ActionReply Helper::action(const QVariantMap &arguments)
         }
     }
 
-    else if (arguments[QStringLiteral("action")] == "write")
+    else if (arguments[QStringLiteral("action")].toString() == QLatin1String("write"))
     {
         const auto filename = arguments[QStringLiteral("filename")].toString();
 
-        if (!filename.startsWith(QStringLiteral("/etc")))
+        if (!isWritablePath(filename))
         {
             reply = ActionReply::HelperErrorReply();
-            reply.setErrorDescription(QStringLiteral("File must be located in /etc"));
+            reply.setErrorDescription(QStringLiteral("File must be located in /etc or /sys/.../hwmon[N]/pwm[N] (pwm files)"));
             return reply;
         }
 

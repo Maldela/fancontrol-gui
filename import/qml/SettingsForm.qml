@@ -18,11 +18,11 @@
  */
 
 
-import QtQuick 2.6
-import QtQuick.Layouts 1.2
-import QtQuick.Controls 2.1
-import QtQuick.Dialogs 1.2
-import org.kde.kirigami 2.3 as Kirigami
+import QtQuick 2.15
+import QtQuick.Layouts 2.15
+import QtQuick.Controls 2.15
+import QtQuick.Dialogs 6
+import org.kde.kirigami 2.14 as Kirigami
 import Fancontrol.Qml 1.0 as Fancontrol
 
 
@@ -50,8 +50,8 @@ Kirigami.FormLayout {
 
         Connections {
             target: loader
-            onIntervalChanged: {
-                if (loader.interval != intervalSpinBox.value)
+            function onIntervalChanged() {
+                if (loader.interval !== intervalSpinBox.value)
                     intervalSpinBox.value = loader.interval;
             }
         }
@@ -79,7 +79,7 @@ Kirigami.FormLayout {
 
         Connections {
             target: Fancontrol.Base
-            onMinTempChanged: {
+            function onMinTempChanged() {
                 if (Fancontrol.Base.minTemp !== minTempBox.value)
                     minTempBox.value = Fancontrol.Base.minTemp;
             }
@@ -108,12 +108,61 @@ Kirigami.FormLayout {
 
         Connections {
             target: Fancontrol.Base
-            onMaxTempChanged: {
-                if (Fancontrol.Base.maxTemp !== maxTempBox.celsuisValue)
+            function onMaxTempChanged() {
+                if (Fancontrol.Base.maxTemp !== maxTempBox.value)
                     maxTempBox.value = Fancontrol.Base.maxTemp;
             }
         }
     }
+
+    Kirigami.Separator {
+        Kirigami.FormData.isSection: true
+        Layout.fillWidth: true
+    }
+    CheckBox {
+        id: alertEnabledBox
+
+        Kirigami.FormData.label: i18n("Warn when a temperature is too high:")
+        Layout.fillWidth: true
+        checked: Fancontrol.Base.alertEnabled
+        onCheckedChanged: Fancontrol.Base.alertEnabled = checked
+
+        Connections {
+            target: Fancontrol.Base
+            function onAlertEnabledChanged() {
+                if (Fancontrol.Base.alertEnabled !== alertEnabledBox.checked)
+                    alertEnabledBox.checked = Fancontrol.Base.alertEnabled;
+            }
+        }
+    }
+    SpinBox {
+        id: alertThresholdBox
+
+        readonly property string suffix: i18n("°C")
+
+        Kirigami.FormData.label: i18n("Alert threshold temperature:")
+        Layout.fillWidth: true
+        from: -273
+        to: 999
+        editable: true
+        enabled: Fancontrol.Base.alertEnabled
+        value: Fancontrol.Base.alertThreshold
+        textFromValue: function(value, locale) { return Number(value).toLocaleString(locale, 'f', 2) + suffix }
+        valueFromText: function(text, locale) { return Number.fromLocaleString(locale, text.replace(suffix, "")); }
+
+        onValueChanged: {
+            Fancontrol.Base.alertThreshold = value;
+        }
+
+        Connections {
+            target: Fancontrol.Base
+            function onAlertThresholdChanged() {
+                if (Fancontrol.Base.alertThreshold !== alertThresholdBox.value)
+                    alertThresholdBox.value = Fancontrol.Base.alertThreshold;
+            }
+        }
+    }
+
     RowLayout {
         Kirigami.FormData.label: i18n("Path to the fancontrol config file:")
         Layout.fillWidth: true
@@ -127,12 +176,14 @@ Kirigami.FormLayout {
 
             Connections {
                 target: Fancontrol.Base
-                onConfigUrlChanged: if(Fancontrol.Base.configUrl.toString().replace("file://", "") != fileInput.text) fileInput.text = Fancontrol.Base.configUrl.toString().replace("file://", "")
+                function onConfigUrlChanged() {
+                    if (Fancontrol.Base.configUrl.toString().replace("file://", "") !== fileInput.text)
+                        fileInput.text = Fancontrol.Base.configUrl.toString().replace("file://", "")
+                }
             }
         }
         Button {
             icon.name: "document-open"
-            //                 tooltip: i18n("Open config file")
             onClicked: openFileDialog.open();
         }
     }
@@ -142,13 +193,16 @@ Kirigami.FormLayout {
         visible: !!systemdCom
         Kirigami.FormData.label: i18n("Name of the fancontrol systemd service:")
         Layout.fillWidth: true
-        color: !!systemdCom && systemdCom.serviceExists ? "green" : "red"
+        color: !!systemdCom && systemdCom.serviceExists ? Kirigami.Theme.positiveTextColor : Kirigami.Theme.negativeTextColor
         text: Fancontrol.Base.serviceName
         onTextChanged: Fancontrol.Base.serviceName = text
 
         Connections {
             target: Fancontrol.Base
-            onServiceNameChanged: if(Fancontrol.Base.serviceName != serviceNameInput.text) serviceNameInput.text = Fancontrol.Base.serviceName
+            function onServiceNameChanged() {
+                if (Fancontrol.Base.serviceName !== serviceNameInput.text)
+                    serviceNameInput.text = Fancontrol.Base.serviceName
+            }
         }
     }
     CheckBox {
@@ -161,7 +215,10 @@ Kirigami.FormLayout {
 
         Connections {
             target: Fancontrol.Base
-            onShowTrayChanged: if (Fancontrol.Base.showTray != trayBox.checked) trayBox.checked = Fancontrol.Base.showTray
+            function onShowTrayChanged() {
+                if (Fancontrol.Base.showTray !== trayBox.checked)
+                    trayBox.checked = Fancontrol.Base.showTray
+            }
         }
     }
     CheckBox {
@@ -174,7 +231,10 @@ Kirigami.FormLayout {
 
         Connections {
             target: Fancontrol.Base
-            onStartMinimizedChanged: if (Fancontrol.Base.startMinimized != startMinimizedBox.checked) startMinimizedBox.checked = Fancontrol.Base.startMinimized
+            function onStartMinimizedChanged() {
+                if (Fancontrol.Base.startMinimized !== startMinimizedBox.checked)
+                    startMinimizedBox.checked = Fancontrol.Base.startMinimized
+            }
         }
     }
 
@@ -182,11 +242,10 @@ Kirigami.FormLayout {
         id: openFileDialog
 
         title: i18n("Please choose a configuration file")
-        folder: "file:///etc"
-        selectExisting: true
-        selectMultiple: false
+        currentFolder: "file:///etc"
+        fileMode: FileDialog.OpenFile
         modality: Qt.NonModal
 
-        onAccepted: fileInput.text = fileUrl;
+        onAccepted: fileInput.text = selectedFile;
     }
 }

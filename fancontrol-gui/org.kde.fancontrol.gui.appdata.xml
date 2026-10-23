@@ -6,14 +6,70 @@
     <name>Fancontrol-GUI</name>
     <summary>GUI frontend for the fancontrol script</summary>
     <url type="homepage">https://github.com/Maldela/fancontrol-gui</url>
+    <launchable type="desktop-id">org.kde.fancontrol.gui.desktop</launchable>
     <description>
-        GUI frontend for the fancontrol script.
+        <p>
+            Fancontrol-GUI is a graphical user interface for the fancontrol
+            script. It lets you monitor temperatures and fan speeds, tune the
+            fan curve for each PWM fan, test start and stop values, and manage
+            profiles for different scenarios.
+        </p>
+        <p>
+            The application integrates with the desktop through a system tray
+            icon, sends desktop notifications when a temperature crosses a
+            configurable threshold, and can control the fancontrol systemd
+            service directly from the interface.
+        </p>
     </description>
     <categories>
         <category>System</category>
+        <category>Utility</category>
     </categories>
     <developer_name>Malte Veerman</developer_name>
     <provides>
         <binary>fancontrol_gui</binary>
     </provides>
+    <releases>
+        <release version="1.0.3" date="2026-10-22">
+            <description>
+                <p>
+                    The live operating point on the fan curve is now drawn
+                    with a theme-aware colour (black in light mode, white in
+                    dark mode) instead of staying white, and its hover tooltip
+                    is readable in both schemes.
+                </p>
+            </description>
+        </release>
+        <release version="1.0.2" date="2026-10-21">
+            <description>
+                <p>
+                    Fixes stale displays: the "Controlled by" temperature and
+                    the temperature overview legend now update live, the
+                    window no longer stays dark after being started while the
+                    system was dark, and the fan name header follows fan
+                    switches again.
+                </p>
+            </description>
+        </release>
+        <release version="1.0.1" date="2026-09-26">
+            <description>
+                <p>
+                    Repaint chart canvases when the system colour scheme
+                    changes, so the fan-curve plot and history graphs no longer
+                    keep their dark colours after switching to light mode.
+                </p>
+            </description>
+        </release>
+        <release version="1.0.0" date="2026-09-25">
+            <description>
+                <p>
+                    Qt6/KF6 release: tabbed Fans layout with an editable fan
+                    curve and presets, an autotune rework with live feedback,
+                    editable fan names, full profile management, a structured
+                    Configfile view with validation and diffing, live system
+                    light/dark following, and installable DEB/RPM packages.
+                </p>
+            </description>
+        </release>
+    </releases>
 </component>

@@ -18,9 +18,9 @@
  */
 
 
-import QtQuick 2.6
-import QtQuick.Controls 2.1
-import org.kde.kirigami 2.3 as Kirigami
+import QtQuick 2.15
+import QtQuick.Controls 2.15
+import org.kde.kirigami 2.14 as Kirigami
 import Fancontrol.Qml 1.0 as Fancontrol
 
 
@@ -43,7 +43,7 @@ Dialog {
 
     Connections {
         target: Fancontrol.Base
-        onCriticalError: {
+        function onCriticalError() {
             text.text = Fancontrol.Base.error;
             dialog.open();
         }

@@ -3,3 +3,7 @@
 .direnv/
 result/
 result
+
+# build
+build/
+Testing/
